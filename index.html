@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Public Safety HQ — POWER Ranking System</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-badge">🩸</span>
+      <span class="brand-title">Public Safety HQ Ranking System</span>
+    </div>
+    <button class="menu-btn" id="menuToggle" aria-label="Menu">
+      <i class="bx bx-grid-alt"></i>
+    </button>
+  </header>
+
+  <nav class="nav-drawer" id="navDrawer">
+    <button class="close-btn" id="menuClose">Close</button>
+    <div class="drawer-content">
+      <div class="drawer-mascot">
+        <div class="mascot-card">
+          <span class="mascot-emoji">😈🩸</span>
+          <p>POWER SYSTEM</p>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about" onclick="closeMenu()">ABOUT</a></li>
+        <li><a href="#commands" onclick="closeMenu()">BOT COMMANDS</a></li>
+        <li><a href="#items" onclick="closeMenu()">ITEMS & USAGE</a></li>
+        <li><a href="#guilds" onclick="closeMenu()">GUILDS</a></li>
+        <li><a href="#customizer" onclick="closeMenu()">CUSTOMIZE CARD</a></li>
+        <li><a href="#achievements" onclick="closeMenu()">ACHIEVEMENTS</a></li>
+        <li><a href="#credits" onclick="closeMenu()">CREDITS</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="about" class="card-section">
+      <div class="feature-badge">
+        <i class="bx bxs-up-arrow-circle"></i>
+        <span>LEVEL UP</span>
+      </div>
+      <p class="sub-tag">#1 ADVANCE LEVEL & XP SCALING</p>
+      <h1>Chat, Gain XP & Level Up!</h1>
+      <p class="desc">
+        POWER measures the messages you send in <b>Public Safety HQ</b> and rewards you with XP and Anime Rank Tiers (from Genin/Cadet to Shadow Monarch & Pirate King). Level up from 1 to Indefinite and unlock rare items!
+      </p>
+      <a href="#commands" class="primary-btn">Get Started</a>
+    </section>
+
+    <section class="card-section">
+      <div class="feature-badge gold">
+        <i class="bx bxs-star"></i>
+        <span>REPUTATION</span>
+      </div>
+      <p class="sub-tag">#2 REPUTATION & ACHIEVEMENTS</p>
+      <h2>Earn Badges & Showcase Achievements</h2>
+      <p class="desc">
+        Admins award Reputation (<b>+1 Rep</b>) by replying to your helpful messages with ⭐, ❤️, 🔥, or 😼 emojis. Complete milestones to unlock permanent anime badges on your profile!
+      </p>
+    </section>
+
+    <section id="customizer" class="card-section">
+      <p class="sub-tag">#3 CUSTOMISABLE LEVEL CARDS</p>
+      <h2>Personalize Your Profile</h2>
+      <p class="desc">
+        Customize your Rank Card's anime wallpaper theme, XP-bar color, and text accent. Send the changes directly to POWER Bot! (Unlocks at Level 5 or with an <b>Update Card</b>).
+      </p>
+
+      <div class="rank-preview" id="rankPreview">
+        <div class="preview-header">
+          <div class="preview-avatar" id="previewAvatar">P</div>
+          <div>
+            <h3 id="previewName">Devil Hunter</h3>
+            <span class="preview-tier" id="previewTier">Rank #1 • Special Grade</span>
+          </div>
+        </div>
+        <div class="preview-stats">
+          <span>Level 15</span>
+          <span>42 Rep</span>
+          <span>Guild: Public Safety</span>
+        </div>
+        <div class="xp-bar-bg">
+          <div class="xp-bar-fill" id="xpBarFill" style="width: 68%;"></div>
+        </div>
+      </div>
+
+      <div class="customizer-controls">
+        <label>Select Anime Theme:</label>
+        <select id="cardTheme">
+          <option value="power">🩸 Power (Crimson Blood)</option>
+          <option value="uchiha">👁️ Uchiha (Sharingan Red)</option>
+          <option value="gojo">🤞 Gojo (Infinite Void Blue)</option>
+          <option value="jinwoo">🗡️ Shadow Monarch (Purple Neon)</option>
+          <option value="survey">⚔️ Survey Corps (Emerald Wings)</option>
+        </select>
+
+        <label>XP Bar & Accent Color:</label>
+        <input type="color" id="accentColor" value="#ff2e63" />
+
+        <button class="primary-btn" id="saveCardBtn">Save & Sync to Bot</button>
+      </div>
+    </section>
+
+    <section id="guilds" class="card-section">
+      <p class="sub-tag">#4 CREATE OR JOIN GUILDS</p>
+      <h2>Collaborate And Conquer!</h2>
+      <p class="desc">
+        Create your own anime guild once you reach <b>Level 15</b> using a <b>Guild Card</b>, or join an existing guild for bonus XP multipliers!
+      </p>
+      <div class="guild-list">
+        <div class="guild-pill"><span>1</span> Guild: Public Safety HQ 🩸</div>
+        <div class="guild-pill"><span>2</span> Guild: The Uchihas 👁️</div>
+        <div class="guild-pill"><span>3</span> Guild: The Survey Corps ⚔️</div>
+        <div class="guild-pill"><span>4</span> Guild: Shadow Monarch Army 🗡️</div>
+        <div class="guild-pill"><span>5</span> Guild: Jujutsu Sorcerers 🤞</div>
+      </div>
+    </section>
+
+    <section id="commands" class="card-section">
+      <h2>BOT COMMANDS & USAGE</h2>
+      <div class="prefix-box">
+        <p>Supported Prefixes:</p>
+        <div class="prefixes">
+          <span>/</span><span>!</span><span>?</span><span>$</span><span>#</span><span>@</span><span>.</span><span>+</span><span>~</span>
+        </div>
+      </div>
+      <div id="commandsContainer" class="commands-grid"></div>
+    </section>
+
+    <section id="items" class="card-section">
+      <h2>ITEMS & USAGE</h2>
+      <div id="itemsContainer" class="items-grid"></div>
+      <p class="note-text">
+        <b>Note:</b> None of the items are for sale nor involve real-money transactions. Everything is earned purely as a level-up reward or through community events.
+      </p>
+    </section>
+
+    <section id="achievements" class="card-section">
+      <h2>Achievements & Badges</h2>
+      <div id="badgesContainer" class="badges-grid"></div>
+    </section>
+
+    <section id="credits" class="card-section credits-box">
+      <h2>Community Docs</h2>
+      <p><b>Community:</b> Public Safety HQ (Devil Hunters Club)</p>
+      <p><b>Bot Engine:</b> POWER v1.0 (Multiverse Ranking + Moderation + VC + AI)</p>
+      <p><b>Stack:</b> Python, Pyrogram, PyTgCalls, SQLite, HTML/CSS/JS</p>
+    </section>
+  </main>
+
+  <button class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <i class="bx bx-up-arrow-alt"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
