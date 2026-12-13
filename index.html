@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Public Safety HQ — POWER Ranking System</title>
+  <title>Public Safety HQ — Official Portal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,12 +13,17 @@
   <header class="top-bar">
     <div class="brand">
       <span class="brand-badge">🩸</span>
-      <span class="brand-title">Public Safety HQ Ranking System</span>
+      <span class="brand-title" id="headerTitle">Public Safety HQ</span>
     </div>
     <button class="menu-btn" id="menuToggle" aria-label="Menu">
       <i class="bx bx-grid-alt"></i>
     </button>
   </header>
+
+  <div class="page-switcher">
+    <button class="switch-tab" id="tabAbout" onclick="switchPage('about')">🩸 About Community</button>
+    <button class="switch-tab active" id="tabRanking" onclick="switchPage('ranking')">🏆 Ranking System</button>
+  </div>
 
   <nav class="nav-drawer" id="navDrawer">
     <button class="close-btn" id="menuClose">Close</button>
@@ -26,22 +31,107 @@
       <div class="drawer-mascot">
         <div class="mascot-card">
           <span class="mascot-emoji">😈🩸</span>
-          <p>POWER SYSTEM</p>
+          <p>PUBLIC SAFETY HQ</p>
         </div>
       </div>
       <ul class="nav-links">
-        <li><a href="#about" onclick="closeMenu()">ABOUT</a></li>
-        <li><a href="#commands" onclick="closeMenu()">BOT COMMANDS</a></li>
-        <li><a href="#items" onclick="closeMenu()">ITEMS & USAGE</a></li>
-        <li><a href="#guilds" onclick="closeMenu()">GUILDS</a></li>
-        <li><a href="#customizer" onclick="closeMenu()">CUSTOMIZE CARD</a></li>
-        <li><a href="#achievements" onclick="closeMenu()">ACHIEVEMENTS</a></li>
-        <li><a href="#credits" onclick="closeMenu()">CREDITS</a></li>
+        <li><a href="#" onclick="switchPage('about'); closeMenu(); return false;">🩸 ABOUT COMMUNITY</a></li>
+        <li><a href="#" onclick="switchPage('ranking'); closeMenu(); return false;">🏆 RANKING SYSTEM</a></li>
+        <li><a href="#commands" onclick="switchPage('ranking'); closeMenu();">📜 BOT COMMANDS</a></li>
+        <li><a href="#items" onclick="switchPage('ranking'); closeMenu();">🎒 ITEMS & USAGE</a></li>
+        <li><a href="#guilds" onclick="switchPage('ranking'); closeMenu();">🏰 GUILDS</a></li>
+        <li><a href="#customizer" onclick="switchPage('ranking'); closeMenu();">🎨 CUSTOMIZE CARD</a></li>
+        <li><a href="#achievements" onclick="switchPage('ranking'); closeMenu();">🏅 ACHIEVEMENTS</a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="container">
+  <!-- ==================== PAGE 1: ABOUT COMMUNITY ==================== -->
+  <main class="container" id="viewAbout" style="display: none;">
+    <section class="card-section hero-community">
+      <div class="feature-badge">
+        <i class="bx bxs-shield-alt-2"></i>
+        <span>DEVIL HUNTERS CLUB</span>
+      </div>
+      <p class="sub-tag">OFFICIAL ANIME & GAMING COMMUNITY</p>
+      <h1>Welcome to Public Safety HQ! 🩸</h1>
+      <p class="desc">
+        Public Safety HQ is an active multiverse anime, gaming, and late-night Voice Chat hangout guarded by <b>POWER — The Blood Fiend</b>. Chat with fellow hunters, join anime guilds, listen to music in VC, and climb the ranks!
+      </p>
+      <button class="primary-btn" onclick="switchPage('ranking')">Explore Ranking System →</button>
+    </section>
+
+    <section class="card-section">
+      <p class="sub-tag">⚔️ PUBLIC SAFETY DIVISIONS</p>
+      <h2>Community Squads & Roles</h2>
+      <div class="guild-list">
+        <div class="guild-pill"><span>1</span> Special Division 4 — Active Chatters & Top Hunters</div>
+        <div class="guild-pill"><span>2</span> VC Music Lounge — 24/7 Chill & Anime OST Sessions</div>
+        <div class="guild-pill"><span>3</span> Anime & Manga Council — Episode Discussions & Spoilers</div>
+        <div class="guild-pill"><span>4</span> Public Safety Officers — Group Moderators & Event Hosts</div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <p class="sub-tag">📜 HQ CODE OF CONDUCT</p>
+      <h2>Community Rules</h2>
+      <div class="commands-grid">
+        <div class="cmd-card">
+          <span class="cmd-name">Rule #1 • Respect Everyone</span>
+          <p class="cmd-desc">No toxicity, hate speech, harassment, or personal attacks against members or staff.</p>
+        </div>
+        <div class="cmd-card">
+          <span class="cmd-name">Rule #2 • Zero Spam & Self-Promo</span>
+          <p class="cmd-desc">Avoid message flooding, sticker spam, or unauthorized group/channel promotions.</p>
+        </div>
+        <div class="cmd-card">
+          <span class="cmd-name">Rule #3 • Keep It SFW</span>
+          <p class="cmd-desc">NSFW, gore, or inappropriate media is strictly prohibited. 3 warnings lead to an automatic ban.</p>
+        </div>
+        <div class="cmd-card">
+          <span class="cmd-name">Rule #4 • Spoiler Etiquette</span>
+          <p class="cmd-desc">Use spoiler tags when discussing newly released manga chapters or anime episodes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <p class="sub-tag">🎉 WEEKLY EVENTS & PERKS</p>
+      <h2>What Happens at HQ?</h2>
+      <div class="items-grid">
+        <div class="item-card">
+          <div class="item-icon">🎶</div>
+          <div class="item-title">Anime OST Nights</div>
+          <span class="rarity Rare">Voice Chat</span>
+        </div>
+        <div class="item-card">
+          <div class="item-icon">🧠</div>
+          <div class="item-title">Anime Trivia</div>
+          <span class="rarity Epic">Bonus XP</span>
+        </div>
+        <div class="item-card">
+          <div class="item-icon">🏰</div>
+          <div class="item-title">Guild Battles</div>
+          <span class="rarity Legendary">Season Cup</span>
+        </div>
+        <div class="item-card">
+          <div class="item-icon">😈</div>
+          <div class="item-title">POWER AI Roast</div>
+          <span class="rarity Mythical">24/7 Live</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section credits-box">
+      <h2>HQ System Info</h2>
+      <p><b>Community:</b> Public Safety HQ (Devil Hunters Club)</p>
+      <p><b>Guardian Bot:</b> @PowerPublicSafety_bot</p>
+      <p><b>Features:</b> Anime XP Cards, Guilds, Rose-Style Moderation, AI & VC Music</p>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 2: RANKING SYSTEM ==================== -->
+  <main class="container" id="viewRanking">
     <section id="about" class="card-section">
       <div class="feature-badge">
         <i class="bx bxs-up-arrow-circle"></i>
@@ -146,13 +236,6 @@
     <section id="achievements" class="card-section">
       <h2>Achievements & Badges</h2>
       <div id="badgesContainer" class="badges-grid"></div>
-    </section>
-
-    <section id="credits" class="card-section credits-box">
-      <h2>Community Docs</h2>
-      <p><b>Community:</b> Public Safety HQ (Devil Hunters Club)</p>
-      <p><b>Bot Engine:</b> POWER v1.0 (Multiverse Ranking + Moderation + VC + AI)</p>
-      <p><b>Stack:</b> Python, Pyrogram, PyTgCalls, SQLite, HTML/CSS/JS</p>
     </section>
   </main>
 

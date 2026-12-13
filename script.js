@@ -1,5 +1,34 @@
 const tg = window.Telegram.WebApp;
 tg.expand();
+
+function switchPage(page) {
+  const viewAbout = document.getElementById("viewAbout");
+  const viewRanking = document.getElementById("viewRanking");
+  const tabAbout = document.getElementById("tabAbout");
+  const tabRanking = document.getElementById("tabRanking");
+  const headerTitle = document.getElementById("headerTitle");
+
+  if (page === "about") {
+    viewAbout.style.display = "flex";
+    viewRanking.style.display = "none";
+    tabAbout.classList.add("active");
+    tabRanking.classList.remove("active");
+    headerTitle.innerText = "Public Safety HQ — About";
+  } else {
+    viewAbout.style.display = "none";
+    viewRanking.style.display = "flex";
+    tabRanking.classList.add("active");
+    tabAbout.classList.remove("active");
+    headerTitle.innerText = "Public Safety HQ Ranking System";
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Auto-select view from ?page=about or ?page=ranking
+const urlParams = new URLSearchParams(window.location.search);
+const initialPage = urlParams.get("page") === "about" ? "about" : "ranking";
+switchPage(initialPage);
+
 if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
   const user = tg.initDataUnsafe.user;
   document.getElementById("previewName").innerText = user.first_name;
