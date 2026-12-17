@@ -131,12 +131,12 @@ document.addEventListener("DOMContentLoaded", () => {
         overlay = document.createElement("div");
         overlay.className = "hq-open-overlay";
         overlay.innerHTML = `
-            <div class="hq-rays"></div>
-            <div class="hq-reward-box">
-                <div class="hq-reward-rarity" id="hq-r-rarity"></div>
-                <img class="hq-reward-img" id="hq-r-img" src="" alt="Reward">
-                <div class="hq-reward-name" id="hq-r-name"></div>
-                <button class="hq-reward-btn" id="hq-r-close">Collect ✨</button>
+            <div class="hq-rays" style="width:440px;height:440px;"></div>
+            <div class="hq-reward-box" style="width:min(82vw,310px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:28px 24px 24px;border-radius:24px;">
+                <div class="hq-reward-rarity" id="hq-r-rarity" style="display:inline-block;margin:0;padding:5px 14px;border-radius:99px;"></div>
+                <img class="hq-reward-img" id="hq-r-img" src="" alt="Reward" style="display:block;width:150px;height:150px;object-fit:contain;margin:4px auto;">
+                <div class="hq-reward-name" id="hq-r-name" style="font-size:22px;font-weight:800;margin:0 0 4px;"></div>
+                <button class="hq-reward-btn" id="hq-r-close" style="width:100%;padding:12px 24px;border-radius:14px;font-size:15px;">Collect ✨</button>
             </div>
         `;
         document.body.appendChild(overlay);
