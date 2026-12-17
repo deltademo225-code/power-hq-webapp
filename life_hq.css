@@ -885,3 +885,77 @@ html, body {
     font-size: 14px;
     cursor: pointer;
 }
+
+/* === Reward Reveal Popup Layout Fix === */
+.hq-rays {
+    width: 440px;
+    height: 440px;
+    background: repeating-conic-gradient(
+        rgba(255, 209, 92, 0.24) 0deg 12deg,
+        transparent 12deg 28deg
+    );
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 70%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 70%);
+}
+
+.hq-reward-box {
+    width: min(82vw, 310px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    padding: 28px 24px 24px;
+    border-radius: 24px;
+    background: radial-gradient(circle at top, rgba(255, 209, 92, 0.14), transparent 55%),
+                linear-gradient(170deg, #1b243d 0%, #0d1324 100%);
+    border: 1.5px solid rgba(255, 209, 92, 0.6);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65),
+                0 0 36px rgba(255, 209, 92, 0.28);
+}
+
+.hq-reward-rarity {
+    display: inline-block;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: rgba(255, 209, 92, 0.16);
+    border: 1px solid rgba(255, 209, 92, 0.35);
+    color: #ffd15c;
+}
+
+.hq-reward-img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin: 6px auto 2px;
+    filter: drop-shadow(0 12px 22px rgba(255, 209, 92, 0.45));
+}
+
+.hq-reward-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    margin: 0 0 6px;
+}
+
+.hq-reward-btn {
+    width: 100%;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffd15c, #f59e0b);
+    color: #0a0e1a;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+}
+
+.hq-reward-btn:active {
+    transform: scale(0.97);
+}
