@@ -92,3 +92,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
+// Chest shake animation on click
+document.addEventListener("DOMContentLoaded", () => {
+    const chestImg = document.querySelector(".main-chest-animated");
+    const openBtn = document.querySelector(".btn-open-chest");
+    const triggerShake = () => {
+        if (!chestImg) return;
+        chestImg.classList.remove("shaking");
+        void chestImg.offsetWidth;
+        chestImg.classList.add("shaking");
+        setTimeout(() => chestImg.classList.remove("shaking"), 500);
+    };
+    if (chestImg) chestImg.addEventListener("click", triggerShake);
+    if (openBtn) openBtn.addEventListener("click", triggerShake);
+});
