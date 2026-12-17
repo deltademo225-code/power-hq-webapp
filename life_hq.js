@@ -107,3 +107,74 @@ document.addEventListener("DOMContentLoaded", () => {
     if (chestImg) chestImg.addEventListener("click", triggerShake);
     if (openBtn) openBtn.addEventListener("click", triggerShake);
 });
+
+// Full Chest Open Animation + Reward Reveal
+document.addEventListener("DOMContentLoaded", () => {
+    const chestRewards = [
+        { name: "Kurama", rarity: "Legendary Pet", img: "assets/pet_kurama.png" },
+        { name: "Enma", rarity: "Mythic Weapon", img: "assets/weapon_enma.png" },
+        { name: "Excalibur", rarity: "Legendary Weapon", img: "assets/weapon_excalibur.png" },
+        { name: "Shenron", rarity: "Mythic Pet", img: "assets/pet_shenron.png" },
+        { name: "Pikachu", rarity: "Rare Pet", img: "assets/pet_pikachu.png" },
+        { name: "Zangetsu", rarity: "Epic Weapon", img: "assets/weapon_zangetsu.png" }
+    ];
+
+    let flash = document.querySelector(".hq-flash");
+    if (!flash) {
+        flash = document.createElement("div");
+        flash.className = "hq-flash";
+        document.body.appendChild(flash);
+    }
+
+    let overlay = document.querySelector(".hq-open-overlay");
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.className = "hq-open-overlay";
+        overlay.innerHTML = `
+            <div class="hq-rays"></div>
+            <div class="hq-reward-box">
+                <div class="hq-reward-rarity" id="hq-r-rarity"></div>
+                <img class="hq-reward-img" id="hq-r-img" src="" alt="Reward">
+                <div class="hq-reward-name" id="hq-r-name"></div>
+                <button class="hq-reward-btn" id="hq-r-close">Collect ✨</button>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        overlay.querySelector("#hq-r-close").addEventListener("click", () => {
+            overlay.classList.remove("show");
+        });
+    }
+
+    let isOpening = false;
+    const openChestFX = () => {
+        if (isOpening) return;
+        const chestImg = document.querySelector(".main-chest-animated");
+        if (!chestImg) return;
+        isOpening = true;
+
+        chestImg.classList.remove("opening", "shaking");
+        void chestImg.offsetWidth;
+        chestImg.classList.add("opening");
+
+        setTimeout(() => {
+            flash.classList.remove("boom");
+            void flash.offsetWidth;
+            flash.classList.add("boom");
+        }, 720);
+
+        setTimeout(() => {
+            const pick = chestRewards[Math.floor(Math.random() * chestRewards.length)];
+            document.getElementById("hq-r-rarity").textContent = pick.rarity;
+            document.getElementById("hq-r-name").textContent = pick.name;
+            document.getElementById("hq-r-img").src = pick.img;
+            overlay.classList.add("show");
+            chestImg.classList.remove("opening");
+            isOpening = false;
+        }, 880);
+    };
+
+    const chestEl = document.querySelector(".main-chest-animated");
+    const openBtn = document.querySelector(".btn-open-chest");
+    if (chestEl) chestEl.addEventListener("click", openChestFX);
+    if (openBtn) openBtn.addEventListener("click", openChestFX);
+});
