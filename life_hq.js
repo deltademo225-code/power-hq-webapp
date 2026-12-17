@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tg.ready();
         tg.expand();
         if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+        if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
         const u = tg.initDataUnsafe?.user;
         if (u?.photo_url) {
             const av = document.getElementById("user-avatar");

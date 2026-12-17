@@ -647,3 +647,30 @@ html, body {
     padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
     z-index: 100;
 }
+
+/* Telegram Mini App Viewport & Safe Area Fix */
+html, body {
+    height: var(--tg-viewport-stable-height, 100dvh);
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.app-container {
+    height: var(--tg-viewport-stable-height, 100dvh);
+    max-width: 100%;
+}
+
+.content-container {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    z-index: 100;
+}
