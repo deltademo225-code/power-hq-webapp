@@ -1,392 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>POWER — Life HQ & Dossier Mini App</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="life_hq.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Life Games • Life HQ</title>
+    <link rel="stylesheet" href="life_hq.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-hud">
-      <div class="hud-user" onclick="openModal('settingsModal')">
-        <img id="hudAvatar" src="https://cdn.jsdelivr.net/gh/akabab/anime-api@master/images/chainsaw-man/power.png" alt="Avatar" />
-        <div class="hud-meta">
-          <span class="hud-name" id="hudPlayerName">ETHEREAL</span>
-          <span class="hud-badge" id="hudPassBadge">VIP PASS</span>
-        </div>
-      </div>
+    <div class="app-container">
+        <!-- Top Status Bar -->
+        <header class="app-header">
+            <div class="user-info">
+                <img id="user-avatar" src="https://cdn.jsdelivr.net/gh/akabab/anime-api@master/images/chainsaw-man/power.png" class="avatar-ring" alt="Avatar">
+                <div class="currency-bar">
+                    <div class="coin-badge">🪙 170,594 <span class="gain">+35</span></div>
+                    <div class="gem-badge">💎 362</div>
+                    <div class="chest-badge">📦 52</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="notif-bell">🔔<span class="badge">1</span></div>
+                <div class="settings-btn">⚙️</div>
+            </div>
+        </header>
 
-      <div class="hud-pills">
-        <div class="pill pill-coin" onclick="switchTab('city')">
-          <span class="dot-gold">●</span>
-          <span id="hudCoins">170.594</span>
-          <small id="hudIncome">(+35)</small>
-        </div>
-        <div class="pill pill-gem" onclick="switchTab('shop')">
-          <span>💎</span>
-          <span id="hudGems">362</span>
-        </div>
-        <div class="pill pill-chest" onclick="openModal('chestModal')">
-          <span>🧰</span>
-          <span id="hudChests">52</span>
-        </div>
-        <button class="icon-hud-btn" onclick="openModal('passModal')" title="VIP Pass">👑</button>
-        <button class="icon-hud-btn" onclick="openModal('settingsModal')" title="Settings">⚙️</button>
-      </div>
-    </header>
+        <!-- Main Content Area -->
+        <main class="content-container">
+            <!-- 1. TODAY TAB -->
+            <section id="tab-today" class="tab-content active">
+                <div class="hero-banner starter-banner">
+                    <img src="assets/starter_chest.png" class="banner-chest-img" alt="Starter Pack">
+                    <div class="banner-details">
+                        <span class="badge-gold">ONE-TIME OFFER</span>
+                        <h2>Starter Pack</h2>
+                        <p>3D Pass + Leg. Chest + 25 💎 + Sakura Spring Skin</p>
+                        <div class="mini-perks">
+                            <span>🎫 3D Pass</span>
+                            <span>🏆 Legendary Chest</span>
+                            <span>💎 +25</span>
+                            <span>🌸 Sakura Spring</span>
+                        </div>
+                        <button class="btn-buy-pack">Get Starter Pack • ★ 49</button>
+                    </div>
+                </div>
 
-    <!-- TAB 1: TODAY -->
-    <main class="tab-view active" id="tabToday">
-      <div class="streak-strip">
-        <span class="chip-stat">🔥 <b id="streakCount">1</b>d</span>
-        <span class="chip-stat">📅 <b id="calDayCount">16</b>/31</span>
-        <span class="chip-stat">🎁 Next Milestone: <b>D21</b></span>
-        <button class="deal-chip" onclick="switchTab('shop')">🔥 -33% Deal</button>
-      </div>
+                <div class="quick-buys-header">⚡ QUICK BUYS</div>
+                <div class="quick-buy-card">
+                    <div class="qb-info">
+                        <h3>Extra Calendar Recovery</h3>
+                        <p>Recover 1 extra missed day</p>
+                    </div>
+                    <button class="btn-qb">★ 19</button>
+                </div>
+            </section>
 
-      <section class="glass-card hero-daily">
-        <div class="daily-left">
-          <div class="chest-icon-box">🧰</div>
-          <div>
-            <span class="eyebrow">DAY <span id="dailyCardDay">16</span> OF 31</span>
-            <h2>Common Chest + Coins</h2>
-            <p class="sub-timer">⏱ Resets in 10:49:58</p>
-          </div>
-        </div>
-        <button class="btn-gold" id="claimDailyBtn" onclick="claimDailyReward()">Claim</button>
-      </section>
+            <!-- 2. CITY TAB -->
+            <section id="tab-city" class="tab-content">
+                <div class="section-title">🏙️ CITY SKINS & REALMS</div>
+                <div class="limited-drop-card">
+                    <div class="limited-badge">❄️ LIMITED • 2026 → 2027 <span class="timer">⏳ 21d 11h</span></div>
+                    <h3>Holiday & NYE 2027 Drop</h3>
+                    <p class="subtitle">Clay 2.5D • Available until Jan 7, 2027</p>
 
-      <div class="two-col-cards">
-        <section class="glass-card mini-action" onclick="openModal('chestModal')">
-          <div>
-            <h3 id="readyChestsTitle">52 chests ready</h3>
-            <p id="pityCounterText">Rare 0/10 → 1 Guaranteed Legendary</p>
-          </div>
-          <button class="btn-gold-sm">Open</button>
-        </section>
+                    <div class="grid-2x2">
+                        <div class="item-card">
+                            <span class="tag-limited">Limited</span>
+                            <img src="assets/snowy_city.png" class="item-img-city" alt="Snowy Holiday City">
+                            <h4>Snowy Holiday City</h4>
+                            <span class="item-type">City skins</span>
+                            <button class="btn-stars">★ 129</button>
+                        </div>
+                        <div class="item-card">
+                            <span class="tag-limited">Limited</span>
+                            <span class="tag-360">360°</span>
+                            <img src="assets/frost_reindeer.png" class="item-img" alt="Frost Reindeer">
+                            <h4>Frost Reindeer</h4>
+                            <span class="item-stat">🍀 +13</span>
+                            <button class="btn-stars">★ 129</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <section class="glass-card mini-action" onclick="spinFortuneWheel()">
-          <div>
-            <h3>🎡 Daily Fortune Wheel</h3>
-            <p>🍀 Pet luck +10 (<span id="petNameLabel">Nyako</span>)</p>
-          </div>
-          <button class="btn-purple-sm" id="wheelBtn">Spin Free</button>
-        </section>
-      </div>
+            <!-- 3. ARENA / CHEST UNBOXER TAB -->
+            <section id="tab-arena" class="tab-content">
+                <div class="unboxing-container">
+                    <div class="unboxing-header">
+                        <h2>Chest Unboxer</h2>
+                        <span class="chest-count">51 chests in inventory</span>
+                    </div>
 
-      <section class="glass-card season-box">
-        <div class="row-between">
-          <h3>🎖️ Monthly Season Pass</h3>
-          <span class="tier-pill">Tier <b id="seasonTier">1</b>/10</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="seasonBar" style="width: 55%"></div>
-        </div>
-        <div class="row-between small-muted">
-          <span>🏆 Tier 10: Blood Citadel Skin</span>
-          <span>⭐ <b id="seasonXp">55</b> / 100 XP</span>
-        </div>
-      </section>
+                    <!-- Chest Selection Bar -->
+                    <div class="chest-selector">
+                        <div class="chest-tab active" data-chest="common">
+                            <img src="assets/chest_common.png" alt="Common">
+                            <span>Common</span>
+                            <span class="count">×31</span>
+                        </div>
+                        <div class="chest-tab" data-chest="rare">
+                            <img src="assets/chest_rare.png" alt="Rare">
+                            <span>Rare</span>
+                            <span class="count">×7</span>
+                        </div>
+                        <div class="chest-tab" data-chest="legendary">
+                            <img src="assets/chest_legendary.png" alt="Legendary">
+                            <span>Legend.</span>
+                            <span class="count">×4</span>
+                        </div>
+                        <div class="chest-tab" data-chest="mystic">
+                            <img src="assets/chest_mystic.png" alt="Mystic">
+                            <span>Mystic</span>
+                            <span class="count">×1</span>
+                        </div>
+                        <div class="chest-tab" data-chest="event">
+                            <img src="assets/chest_event.png" alt="Event">
+                            <span>Event</span>
+                            <span class="count">×8</span>
+                        </div>
+                    </div>
 
-      <section class="glass-card">
-        <div class="row-between mb-10">
-          <span class="section-label">THIS WEEK</span>
-          <span class="section-label">CHESTS: D7 · D14 · D21 · D28 · D31</span>
-        </div>
-        <div class="week-grid" id="weekGrid"></div>
-      </section>
+                    <!-- Main Display Chest -->
+                    <div class="chest-display-box">
+                        <div class="glow-effect"></div>
+                        <img id="current-chest-img" src="assets/chest_common.png" class="main-chest-animated" alt="Chest">
+                        <h3 id="current-chest-title">COMMON CHEST • ×31</h3>
+                        <p id="chest-status" class="status-open">Ready to unbox!</p>
+                    </div>
 
-      <section class="glass-card">
-        <div class="row-between mb-10">
-          <span class="section-label">DAILY QUESTS</span>
-          <span class="small-muted">Tap to progress / claim</span>
-        </div>
-        <div class="quest-list" id="questList"></div>
-      </section>
-    </main>
+                    <!-- Loot Stat Cards -->
+                    <div class="loot-stats">
+                        <div class="loot-card">
+                            🪙
+                            <h4>+187,653 (+34)</h4>
+                            <p>Coins</p>
+                        </div>
+                        <div class="loot-card">
+                            💎
+                            <h4>+63</h4>
+                            <p>Gems</p>
+                        </div>
+                        <div class="loot-card">
+                            ⭐
+                            <h4>+187</h4>
+                            <p>XP</p>
+                        </div>
+                    </div>
 
-    <!-- TAB 2: CITY -->
-    <main class="tab-view" id="tabCity">
-      <section class="glass-card city-hero">
-        <div class="row-between">
-          <div>
-            <span class="eyebrow">PUBLIC SAFETY EMPIRE</span>
-            <h2 id="cityTitle">PUBLIC SAFETY SECTOR</h2>
-          </div>
-          <div class="res-badges">
-            <span>🪵 <b id="woodAmt">7.7M</b></span>
-            <span>🪨 <b id="stoneAmt">10M</b></span>
-          </div>
-        </div>
+                    <!-- Guarantee Bar -->
+                    <div class="guarantee-section">
+                        <div class="guarantee-label">
+                            <span>Rare 0/10 → 1 Guaranteed Legendary</span>
+                            <span class="guarantee-val">0/10</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-bar" style="width: 20%;"></div>
+                        </div>
+                    </div>
 
-        <div class="city-banner-art" id="cityBannerArt">
-          <div class="city-overlay-tags">
-            <span class="tag-dark">🎨 <b id="activeCitySkin">Classic</b></span>
-            <span class="tag-gold">Prestige Tier <b id="prestigeTier">1</b></span>
-          </div>
-          <div class="city-emblem-center">🏙️</div>
-        </div>
+                    <button class="btn-open-chest" id="btn-unbox">Open 1</button>
+                </div>
+            </section>
 
-        <div class="stats-4-grid">
-          <div class="stat-tile"><b id="statCitizens">97K</b><span>Citizens</span></div>
-          <div class="stat-tile"><b id="statFun">122%</b><span>Fun</span></div>
-          <div class="stat-tile"><b id="statCrime">8%</b><span>Crime</span></div>
-          <div class="stat-tile green"><b id="statNetHr">+432K</b><span>Net / hour</span></div>
-        </div>
-      </section>
+            <!-- 4. SOCIAL / PETS TAB -->
+            <section id="tab-social" class="tab-content">
+                <div class="section-title">🐾 ANIME MULTIVERSE PETS</div>
+                <div class="pets-grid">
+                    <div class="pet-card">
+                        <img src="assets/frost_reindeer.png" class="pet-img" alt="Frost Reindeer">
+                        <h4>Frost Reindeer</h4>
+                        <span class="pet-tier legendary">Legendary</span>
+                        <p class="pet-bonus">❄️ +15% Cold Resist • +13 Luck</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                    <div class="pet-card">
+                        <img src="assets/starlight_owl.png" class="pet-img" alt="Starlight Owl">
+                        <h4>Starlight Owl</h4>
+                        <span class="pet-tier mystic">Mystic</span>
+                        <p class="pet-bonus">✨ +20% Spell Damage</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                    <div class="pet-card">
+                        <img src="assets/pet_pochita.png" class="pet-img" alt="Pochita">
+                        <h4>Pochita (Chainsaw)</h4>
+                        <span class="pet-tier event">Event</span>
+                        <p class="pet-bonus">🪚 +25% Critical Shred</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                    <div class="pet-card">
+                        <img src="assets/pet_kurama.png" class="pet-img" alt="Baby Kurama">
+                        <h4>Baby Kurama</h4>
+                        <span class="pet-tier legendary">Legendary</span>
+                        <p class="pet-bonus">🔥 +18% Chakra Boost</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                    <div class="pet-card">
+                        <img src="assets/pet_chopper.png" class="pet-img" alt="Baby Chopper">
+                        <h4>Baby Chopper</h4>
+                        <span class="pet-tier rare">Rare</span>
+                        <p class="pet-bonus">🩹 +12% Healing Rate</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                    <div class="pet-card">
+                        <img src="assets/pet_shenron.png" class="pet-img" alt="Baby Shenron">
+                        <h4>Baby Shenron</h4>
+                        <span class="pet-tier mystic">Mystic</span>
+                        <p class="pet-bonus">🐉 +30% Star Luck</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                    <div class="pet-card">
+                        <img src="assets/pet_happy.png" class="pet-img" alt="Happy Cat">
+                        <h4>Happy Cat</h4>
+                        <span class="pet-tier common">Common</span>
+                        <p class="pet-bonus">🕊️ +8% Flight Speed</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                    <div class="pet-card">
+                        <img src="assets/pet_pikachu.png" class="pet-img" alt="Pikachu">
+                        <h4>Pikachu</h4>
+                        <span class="pet-tier event">Event</span>
+                        <p class="pet-bonus">⚡ +22% Thunder Speed</p>
+                        <button class="btn-pet-equip">Equip Pet</button>
+                    </div>
+                </div>
+            </section>
 
-      <section class="glass-card">
-        <div class="row-between">
-          <div>
-            <span class="section-label">CITY PRODUCTION</span>
-            <h3><span id="storedHours">4.5</span>/12 hours stored</h3>
-            <p class="small-muted">👑 VIP Pass stores up to 24 hours</p>
-          </div>
-          <button class="btn-green" onclick="collectCityIncome()">💰 Collect</button>
-        </div>
+            <!-- 5. WEAPONS TAB -->
+            <section id="tab-shop" class="tab-content">
+                <!-- Weapon Arsenal Grid -->
+                <div class="section-title">⚔️ LEGENDARY WEAPONS</div>
+                <div class="weapons-grid">
+                    <div class="weapon-card">
+                        <span class="tag-tier mystic">Mystic</span>
+                        <img src="assets/weapon_nichirin.png" class="weapon-img" alt="Water Dragon Nichirin">
+                        <h4>Water Dragon Katana</h4>
+                        <p class="weapon-desc">🌊 Translucent Water Dragon Aura</p>
+                        <div class="weapon-stat">⚔️ ATK +1,450 • CRIT +24%</div>
+                        <button class="btn-weapon">Equip Weapon</button>
+                    </div>
+                    <div class="weapon-card">
+                        <span class="tag-tier legendary">Legendary</span>
+                        <img src="assets/weapon_enma.png" class="weapon-img" alt="Enma Katana">
+                        <h4>Enma Katana</h4>
+                        <p class="weapon-desc">🔮 Cursed Purple Spirit Haze</p>
+                        <div class="weapon-stat">⚔️ ATK +1,280 • SOUL +18%</div>
+                        <button class="btn-weapon">Equip Weapon</button>
+                    </div>
+                    <div class="weapon-card">
+                        <span class="tag-tier event">Event</span>
+                        <img src="assets/weapon_blood_scythe.png" class="weapon-img" alt="Blood Scythe">
+                        <h4>Blood Fiend Scythe</h4>
+                        <p class="weapon-desc">🩸 Crimson Blood Crystal Blade</p>
+                        <div class="weapon-stat">⚔️ ATK +1,520 • LIFESTEAL +15%</div>
+                        <button class="btn-weapon">Equip Weapon</button>
+                    </div>
+                    <div class="weapon-card">
+                        <span class="tag-tier legendary">Legendary</span>
+                        <img src="assets/weapon_zangetsu.png" class="weapon-img" alt="Zangetsu">
+                        <h4>Zangetsu Cleaver</h4>
+                        <p class="weapon-desc">💨 Massive Getsuga Greatsword</p>
+                        <div class="weapon-stat">⚔️ ATK +1,390 • PIERCE +20%</div>
+                        <button class="btn-weapon">Equip Weapon</button>
+                    </div>
+                    <div class="weapon-card">
+                        <span class="tag-tier mystic">Mystic</span>
+                        <img src="assets/weapon_excalibur.png" class="weapon-img" alt="Excalibur">
+                        <h4>Golden Holy Excalibur</h4>
+                        <p class="weapon-desc">✨ Sacred Light Golden Edge</p>
+                        <div class="weapon-stat">⚔️ ATK +1,600 • HOLY +30%</div>
+                        <button class="btn-weapon">Equip Weapon</button>
+                    </div>
+                    <div class="weapon-card">
+                        <span class="tag-tier event">Event</span>
+                        <img src="assets/weapon_chainsaw.png" class="weapon-img" alt="Chainsaw Blade">
+                        <h4>Chainsaw Fiend Blade</h4>
+                        <p class="weapon-desc">🪚 Mechanical Shredding Blade</p>
+                        <div class="weapon-stat">⚔️ ATK +1,480 • BLEED +25%</div>
+                        <button class="btn-weapon">Equip Weapon</button>
+                    </div>
+                </div>
 
-        <div class="buildings-grid" id="buildingsGrid"></div>
-      </section>
+                <!-- VIP Store Items -->
+                <div class="section-title">💎 VIP ACCESSORIES & RINGS</div>
+                <div class="grid-3-col">
+                    <div class="accessory-card">
+                        <span class="tag-360">360°</span>
+                        <div class="ring-img-box">💍</div>
+                        <h4>Diamond Eternity</h4>
+                        <button class="btn-stars">★ 99</button>
+                    </div>
+                    <div class="accessory-card">
+                        <span class="tag-360">360°</span>
+                        <div class="ring-img-box gold-ring">💍</div>
+                        <h4>Celestial Gold</h4>
+                        <button class="btn-stars">★ 149</button>
+                    </div>
+                    <div class="accessory-card">
+                        <span class="tag-360">360°</span>
+                        <div class="ring-img-box dark-ring">💍</div>
+                        <h4>Obsidian Flame</h4>
+                        <button class="btn-stars">★ 149</button>
+                    </div>
+                </div>
+            </section>
+        </main>
 
-      <section class="glass-card">
-        <div class="row-between mb-10">
-          <span class="section-label">🛡️ ANTI-THEFT VAULT</span>
-          <span class="pill-green">99% Protected</span>
-        </div>
-        <p class="small-muted mb-10">Theft requires both players to be Level 5 or higher. In Bank: <b id="bankCoins">175.575</b> Coins</p>
-        <div class="two-btn-row">
-          <button class="btn-purple-sm" onclick="bankAction('deposit')">🛡️ Deposit Max</button>
-          <button class="btn-dark" onclick="bankAction('withdraw')">📤 Withdraw 50%</button>
-        </div>
-
-        <div class="divider"></div>
-        <span class="section-label">TAX POLICY</span>
-        <div class="tax-grid">
-          <button class="tax-btn" data-tax="Low" onclick="setTaxPolicy('Low')"><b>Low</b><small>+10% fun · -5% crime</small></button>
-          <button class="tax-btn active" data-tax="Medium" onclick="setTaxPolicy('Medium')"><b>Medium</b><small>-10% fun · +5% crime</small></button>
-          <button class="tax-btn" data-tax="High" onclick="setTaxPolicy('High')"><b>High</b><small>-20% fun · +10% crime</small></button>
-        </div>
-      </section>
-    </main>
-
-    <!-- TAB 3: ARENA -->
-    <main class="tab-view" id="tabArena">
-      <section class="glass-card arena-stage">
-        <div class="row-between">
-          <span class="tag-dark">🏟️ Crimson HQ Arena</span>
-          <span class="tag-gold">360° S-RANK</span>
-        </div>
-        <div class="arena-hero-box">
-          <img id="arenaHeroImg" src="https://cdn.jsdelivr.net/gh/akabab/anime-api@master/images/chainsaw-man/power.png" alt="Hero" />
-          <div class="arena-hero-info">
-            <h2 id="arenaHeroName">POWER • Blood Fiend</h2>
-            <p>✓ Equipped • <b id="arenaRecord">12W · 4L · 75%</b></p>
-          </div>
-        </div>
-
-        <div class="hp-bar-wrap">
-          <div class="row-between">
-            <span>❤️ HP <b id="arenaHp">100</b>/100</span>
-            <span id="arenaHpPct">100%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill green-fill" id="hpFill" style="width: 100%"></div>
-          </div>
-        </div>
-
-        <div class="two-btn-row mt-10">
-          <button class="btn-coral" onclick="fightArenaDuel()">⚔️ Animated Duel</button>
-          <button class="btn-dark" onclick="healArenaHp()">🍖 Food (+HP)</button>
-        </div>
-      </section>
-
-      <section class="glass-card">
-        <span class="section-label">ANIME COMBAT STYLES (SYNC TO BOT CARD)</span>
-        <div class="styles-grid" id="heroStylesGrid"></div>
-      </section>
-    </main>
-
-    <!-- TAB 4: SOCIAL -->
-    <main class="tab-view" id="tabSocial">
-      <div class="subtab-bar">
-        <button class="subtab active" onclick="switchSocialSub('clan', this)">🏛️ Clan</button>
-        <button class="subtab" onclick="switchSocialSub('ranks', this)">🏆 Ranks</button>
-        <button class="subtab" onclick="switchSocialSub('family', this)">💍 Family</button>
-      </div>
-
-      <section class="glass-card" id="socialClanView">
-        <div class="row-between">
-          <div>
-            <span class="section-label">YOUR ORGANIZATION</span>
-            <h2>🏛️ Special Division 4</h2>
-          </div>
-          <span class="tag-gold">⚡ Lv.12</span>
-        </div>
-        <div class="clan-badges">
-          <span class="tag-dark">👥 6/10</span>
-          <span class="tag-dark">💪 1,420 Power</span>
-          <span class="tag-dark">🌐 HI / EN</span>
-        </div>
-        <button class="btn-gold full-w mt-10" onclick="showToast('⚡ Clan Boost Activated (+25% XP for 24h)!')">⚡ Boost Whole Clan (24h)</button>
-      </section>
-
-      <section class="glass-card hidden" id="socialRanksView">
-        <span class="section-label">GLOBAL HUNTER LEADERBOARD</span>
-        <div class="leaderboard-list" id="leaderboardList"></div>
-      </section>
-
-      <section class="glass-card hidden" id="socialFamilyView">
-        <span class="section-label">PARTNER & PET COMPANION</span>
-        <div class="mini-action mt-10">
-          <div>
-            <h3>🐱 Active Pet: Nyako</h3>
-            <p>+10 Fortune Luck & +5% Duel Crit</p>
-          </div>
-          <span class="pill-green">Equipped</span>
-        </div>
-        <p class="small-muted mt-10">Use <code>/marry</code> replying to your partner in Telegram group to unlock Royal Wedding Suite!</p>
-      </section>
-    </main>
-
-    <!-- TAB 5: SHOP -->
-    <main class="tab-view" id="tabShop">
-      <section class="glass-card offer-banner">
-        <span class="eyebrow">ONE-TIME OFFER</span>
-        <h2>👑 Starter Pack</h2>
-        <p>3d VIP Pass + Legendary Chest + 25 💎 + Blood Fiend Frame</p>
-        <div class="offer-tags">
-          <span>👑 3d Pass</span>
-          <span>🏆 Legendary Chest</span>
-          <span>💎 +25</span>
-        </div>
-        <button class="btn-gold full-w mt-10" onclick="buyShopItem('starter', 0, 'gems')">Claim Starter Pack</button>
-      </section>
-
-      <section class="glass-card">
-        <div class="row-between mb-10">
-          <span class="section-label">🔥 -33% DAILY FLASH DEAL</span>
-          <span class="tag-dark">10:48:14</span>
-        </div>
-        <div class="mini-action">
-          <div>
-            <h3>🎁 Double Rare Bundle</h3>
-            <p>+2 Rare Chests (33% Off)</p>
-          </div>
-          <button class="btn-gold-sm" onclick="buyShopItem('double_rare', 40, 'gems')">40 💎</button>
-        </div>
-      </section>
-
-      <section class="glass-card">
-        <span class="section-label">AVATAR FRAMES & BANNERS</span>
-        <div class="shop-grid" id="shopItemsGrid"></div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="bnav-btn active" data-tab="Today" onclick="switchTab('today', this)">
-        <i class="bx bxs-gift"></i>
-        <span>Today</span>
-      </button>
-      <button class="bnav-btn" data-tab="City" onclick="switchTab('city', this)">
-        <i class="bx bxs-buildings"></i>
-        <span>City</span>
-      </button>
-      <button class="bnav-btn" data-tab="Arena" onclick="switchTab('arena', this)">
-        <i class="bx bx-shield-quarter"></i>
-        <span>Arena</span>
-      </button>
-      <button class="bnav-btn" data-tab="Social" onclick="switchTab('social', this)">
-        <i class="bx bxs-group"></i>
-        <span>Social</span>
-      </button>
-      <button class="bnav-btn" data-tab="Shop" onclick="switchTab('shop', this)">
-        <i class="bx bxs-shopping-bag"></i>
-        <span>Shop</span>
-      </button>
-    </nav>
-  </div>
-
-  <div class="modal-backdrop" id="chestModal">
-    <div class="modal-sheet">
-      <div class="row-between">
-        <div>
-          <h2>Chest Unboxer</h2>
-          <p class="small-muted"><span id="modalTotalChests">52</span> chests in inventory</p>
-        </div>
-        <button class="close-x" onclick="closeModal('chestModal')">✕</button>
-      </div>
-      <div class="chest-selector-row" id="chestSelectorRow"></div>
-      <div class="chest-stage">
-        <div class="chest-big-icon" id="selectedChestIcon">🧰</div>
-        <h3 id="selectedChestName">RARE CHEST · ×7</h3>
-        <p class="green-txt" id="chestDropFeedback">Tap Open 1 below to unbox!</p>
-        <div class="drop-stats-row">
-          <div class="drop-pill"><b id="dropCoins">+0</b><span>Coins</span></div>
-          <div class="drop-pill"><b id="dropGems">+0</b><span>Gems</span></div>
-          <div class="drop-pill"><b id="dropXp">+0</b><span>XP</span></div>
-        </div>
-      </div>
-      <div class="pity-bar-box">
-        <div class="row-between small-muted">
-          <span>Rare <b id="modalPity">0</b>/10 → 1 Guaranteed Legendary</span>
-          <span class="tag-gold" id="modalPityBadge">0/10</span>
-        </div>
-      </div>
-      <button class="btn-coral full-w mt-10" onclick="unboxSelectedChest()">Open 1</button>
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="tab-today">
+                <span class="nav-icon">🎁</span>
+                <span class="nav-label">Today</span>
+            </button>
+            <button class="nav-item" data-tab="tab-city">
+                <span class="nav-icon">🏙️</span>
+                <span class="nav-label">City</span>
+            </button>
+            <button class="nav-item" data-tab="tab-arena">
+                <span class="nav-icon">⚔️</span>
+                <span class="nav-label">Arena</span>
+            </button>
+            <button class="nav-item" data-tab="tab-social">
+                <span class="nav-icon">🐾</span>
+                <span class="nav-label">Pets</span>
+            </button>
+            <button class="nav-item" data-tab="tab-shop">
+                <span class="nav-icon">🎒</span>
+                <span class="nav-label">Arsenal</span>
+            </button>
+        </nav>
     </div>
-  </div>
 
-  <div class="modal-backdrop" id="passModal">
-    <div class="modal-sheet">
-      <div class="row-between">
-        <div>
-          <h2>👑 Stand out in your group</h2>
-          <p class="small-muted">Your VIP look and a second reward every day</p>
-        </div>
-        <button class="close-x" onclick="closeModal('passModal')">✕</button>
-      </div>
-      <ul class="perk-list">
-        <li>🎁 A second calendar reward every day</li>
-        <li>🎡 A second fortune wheel spin every day</li>
-        <li>🏙️ 24-hour City Production storage (instead of 12h)</li>
-        <li>👑 5 VIP Anime Dossier styles & Donator badge</li>
-      </ul>
-      <button class="btn-gold full-w mt-10" onclick="activateVipPass()">Activate VIP Pass (120 💎)</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal-sheet">
-      <div class="row-between">
-        <div>
-          <h2>⚙️ Settings & Alerts</h2>
-          <p class="small-muted">Language, profile & bot notifications</p>
-        </div>
-        <button class="close-x" onclick="closeModal('settingsModal')">✕</button>
-      </div>
-      <span class="section-label mt-10">LANGUAGE</span>
-      <div class="lang-grid">
-        <button class="lang-btn active">🇬🇧 EN</button>
-        <button class="lang-btn">🇮🇳 HI</button>
-        <button class="lang-btn">🇯🇵 JP</button>
-        <button class="lang-btn">🇪🇸 ES</button>
-      </div>
-      <span class="section-label mt-10">BOT NOTIFICATIONS</span>
-      <div class="toggle-list">
-        <label class="toggle-row"><span>City earnings</span><input type="checkbox" checked /></label>
-        <label class="toggle-row"><span>Job earnings</span><input type="checkbox" checked /></label>
-        <label class="toggle-row"><span>Theft alerts</span><input type="checkbox" checked /></label>
-        <label class="toggle-row"><span>Level up & Rank Card</span><input type="checkbox" checked /></label>
-      </div>
-      <button class="btn-coral full-w mt-10" onclick="syncStateToBot()">Save & Sync with POWER Bot</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toastBox"></div>
-  <script src="life_hq.js"></script>
+    <script src="life_hq.js"></script>
 </body>
 </html>
